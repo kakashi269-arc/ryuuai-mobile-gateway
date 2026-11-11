@@ -184,8 +184,9 @@ def chat() -> tuple[Response, int] | Response:
     try:
         reply = groq_chat(messages)
         return jsonify({"ok": True, "reply": reply})
-    except RuntimeError:
-        return error("RyuuAI cloud reply abhi available nahi hai. Please try again.", 502)
+    except RuntimeError as exc:
+        # Expose only the safe provider status (never API keys) for setup diagnostics.
+        return error(f"RyuuAI provider issue: {str(exc)}", 502)
 
 
 @app.post("/v1/vision")
