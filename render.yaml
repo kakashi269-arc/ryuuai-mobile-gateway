@@ -13,16 +13,7 @@ services:
         sync: false
       - key: GROQ_MODEL
         value: openai/gpt-oss-120b
-      - key: GROQ_VISION_MODEL
-        value: qwen/qwen3.8-27b
-      - key: ELEVENLABS_API_KEY
-        sync: false
-      - key: ELEVENLABS_VOICE_ID
-        sync: false
-      - key: FISH_AUDIO_API_KEY
-        sync: false
-      - key: FISH_AUDIO_VOICE_ID
-        sync: false
+    
       - key: RYUU_PAIRING_SECRET
         generateValue: true
       - key: RYUU_TOKEN_SECRET
