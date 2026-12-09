@@ -24,19 +24,6 @@ from flask import Flask, Response, jsonify, request
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 5 * 1024 * 1024
 
-GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
-PAIRING_SECRET = os.environ.get("RYUU_PAIRING_SECRET", "")
-TOKEN_SECRET = os.environ.get("RYUU_TOKEN_SECRET", "")
-GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")
-GROQ_VISION_MODEL = os.environ.get("GROQ_VISION_MODEL", "qwen/qwen3.8-27b")
-ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
-ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "")
-FISH_AUDIO_API_KEY = os.environ.get("FISH_AUDIO_API_KEY", "")
-FISH_AUDIO_VOICE_ID = os.environ.get("FISH_AUDIO_VOICE_ID", "")
-TOKEN_TTL_SECONDS = 60 * 60 * 24 * 30
-MAX_REQUESTS_PER_MINUTE = 24
-_requests: dict[str, deque[float]] = defaultdict(deque)
 
 SYSTEM_PROMPT = (
     "You are RyuuAI, a warm, capable female Hindi/Hinglish companion. "
